@@ -60,3 +60,5 @@ job-agent jobs interview --job-id ID --execute
 ```
 
 If rejected without an interview, use `job-agent jobs reject`. If rejected after at least one interview, the job must first be `interviewing`, then use `job-agent jobs reject --interviewed`. Both rejection outcomes are terminal.
+
+For routine reconciliation of multiple active applications against Gmail rejection messages, follow `update_application_statuses.md` instead of searching or updating rows ad hoc.

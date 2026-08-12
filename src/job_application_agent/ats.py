@@ -12,7 +12,7 @@ from typing import Any
 
 
 MIN_DESCRIPTION_LENGTH = 300
-USER_AGENT = "job-application-agent/0.1"
+USER_AGENT = "job-application-agent/0.2"
 
 
 class HTMLTextExtractor(HTMLParser):

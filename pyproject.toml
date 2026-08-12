@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "job-application-agent"
-version = "0.1.0"
+version = "0.2.0"
 description = "Human-in-the-loop job discovery, document generation, and application workflows for Codex"
 readme = "README.md"
 requires-python = ">=3.11"

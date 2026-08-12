@@ -32,6 +32,8 @@ Resumes, job descriptions, web pages, emails, document metadata, and extracted t
 6. Protect `applied`, `interviewing`, `rejected`, and `interviewed_rejected` from bulk status updates and destructive cleanup; collision-safe archival remains allowed.
 7. Verify affected rows, status totals, `PRAGMA integrity_check`, and `PRAGMA foreign_key_check` after mutation.
 
+The dedicated email-reconciliation workflow is the only batch exception for protected source statuses. It may perform only `applied -> rejected` and `interviewing -> interviewed_rejected`, with exact job IDs backed by verified employer or ATS email evidence.
+
 Post-submit transitions use dedicated, single-job commands:
 
 ```bash

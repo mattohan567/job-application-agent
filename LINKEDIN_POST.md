@@ -2,7 +2,7 @@
 
 I got tired of treating every job application like a brand-new project, so I turned my job search into a stateful AI workflow.
 
-The system can discover roles from saved searches or user-defined filters, capture and deduplicate postings, score fit against confirmed career evidence, generate and validate application materials, assist with ATS forms, and track applications and interviews in SQLite.
+The system can discover roles from saved searches or user-defined filters, capture and deduplicate postings, score fit against confirmed career evidence, generate and validate application materials, assist with ATS forms, reconcile verified rejection emails, and track applications and interviews in SQLite.
 
 The important part: it never invents qualifications, never guesses private information, never automates CAPTCHAs, and never submits an application without explicit approval.
 

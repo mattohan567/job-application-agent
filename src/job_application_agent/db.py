@@ -315,6 +315,139 @@ def reject_job(root: Path, job_id: int, *, interviewed: bool = False, execute: b
     return _single_transition(root, job_id, "applied", "rejected", execute)
 
 
+def _exact_status_rows(
+    connection: sqlite3.Connection,
+    job_ids: list[int],
+    expected_status: str,
+) -> list[sqlite3.Row]:
+    if not job_ids:
+        return []
+    placeholders = ",".join("?" for _ in job_ids)
+    rows = connection.execute(
+        f"""
+        SELECT id, company, role_title, application_status
+        FROM jobs
+        WHERE id IN ({placeholders}) AND application_status = ?
+        ORDER BY id
+        """,
+        [*job_ids, expected_status],
+    ).fetchall()
+    matched = {int(row["id"]) for row in rows}
+    expected = set(job_ids)
+    if matched != expected:
+        current_rows = connection.execute(
+            f"SELECT id, application_status FROM jobs WHERE id IN ({placeholders}) ORDER BY id",
+            job_ids,
+        ).fetchall()
+        current = {int(row["id"]): str(row["application_status"]) for row in current_rows}
+        details = [f"{job_id}={current.get(job_id, 'missing')}" for job_id in job_ids if job_id not in matched]
+        raise ValueError(
+            f"every selected job must currently be {expected_status}; mismatches: {', '.join(details)}"
+        )
+    return rows
+
+
+def reconcile_rejections(
+    root: Path,
+    *,
+    applied_job_ids: Iterable[int] = (),
+    interviewed_job_ids: Iterable[int] = (),
+    verified_email_evidence: bool = False,
+    execute: bool = False,
+) -> dict[str, Any]:
+    """Atomically reconcile email-confirmed rejection outcomes for active jobs."""
+    applied_ids = list(dict.fromkeys(int(value) for value in applied_job_ids))
+    interviewed_ids = list(dict.fromkeys(int(value) for value in interviewed_job_ids))
+    all_ids = [*applied_ids, *interviewed_ids]
+    if not all_ids:
+        raise ValueError("provide at least one applied or interviewed job ID")
+    if any(job_id <= 0 for job_id in all_ids):
+        raise ValueError("job IDs must be positive integers")
+    overlap = sorted(set(applied_ids) & set(interviewed_ids))
+    if overlap:
+        raise ValueError(f"job IDs cannot appear in both rejection groups: {', '.join(map(str, overlap))}")
+    if execute and not verified_email_evidence:
+        raise ValueError("execution requires verified matching employer or ATS rejection email evidence")
+
+    path = _require_database(root)
+    connection = connect(path)
+    connection.isolation_level = None
+    try:
+        applied_rows = _exact_status_rows(connection, applied_ids, "applied")
+        interviewed_rows = _exact_status_rows(connection, interviewed_ids, "interviewing")
+        result: dict[str, Any] = {
+            "execute": execute,
+            "verified_email_evidence": verified_email_evidence,
+            "transitions": {
+                "applied_to_rejected": [dict(row) for row in applied_rows],
+                "interviewing_to_interviewed_rejected": [dict(row) for row in interviewed_rows],
+            },
+            "matched_count": len(all_ids),
+        }
+        if not execute:
+            return result
+
+        connection.execute("BEGIN IMMEDIATE")
+        try:
+            _exact_status_rows(connection, applied_ids, "applied")
+            _exact_status_rows(connection, interviewed_ids, "interviewing")
+            applied_changed = 0
+            interviewed_changed = 0
+            if applied_ids:
+                placeholders = ",".join("?" for _ in applied_ids)
+                cursor = connection.execute(
+                    f"""
+                    UPDATE jobs SET application_status = 'rejected'
+                    WHERE id IN ({placeholders}) AND application_status = 'applied'
+                    """,
+                    applied_ids,
+                )
+                applied_changed = cursor.rowcount
+            if interviewed_ids:
+                placeholders = ",".join("?" for _ in interviewed_ids)
+                cursor = connection.execute(
+                    f"""
+                    UPDATE jobs SET application_status = 'interviewed_rejected'
+                    WHERE id IN ({placeholders}) AND application_status = 'interviewing'
+                    """,
+                    interviewed_ids,
+                )
+                interviewed_changed = cursor.rowcount
+            if applied_changed != len(applied_ids) or interviewed_changed != len(interviewed_ids):
+                raise RuntimeError("concurrent status change detected")
+            integrity = connection.execute("PRAGMA integrity_check").fetchone()[0]
+            foreign_keys = connection.execute("PRAGMA foreign_key_check").fetchall()
+            if integrity != "ok" or foreign_keys:
+                raise RuntimeError("database integrity verification failed")
+            connection.execute("COMMIT")
+        except Exception:
+            connection.execute("ROLLBACK")
+            raise
+
+        placeholders = ",".join("?" for _ in all_ids)
+        result.update(
+            {
+                "updated_count": len(all_ids),
+                "updated_rows": [
+                    dict(row)
+                    for row in connection.execute(
+                        f"""
+                        SELECT id, company, role_title, application_status
+                        FROM jobs WHERE id IN ({placeholders}) ORDER BY id
+                        """,
+                        all_ids,
+                    ).fetchall()
+                ],
+                "integrity_check": "ok",
+                "foreign_key_check_rows": 0,
+                "report": status_report(root, connection),
+            }
+        )
+        return result
+    finally:
+        connection.close()
+
+
 def score_job(
     root: Path,
     job_id: int,

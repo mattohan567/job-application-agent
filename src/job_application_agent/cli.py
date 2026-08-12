@@ -17,6 +17,7 @@ from .db import (
     add_job,
     init_database,
     interview_job,
+    reconcile_rejections,
     record_materials,
     reject_job,
     score_job,
@@ -179,6 +180,25 @@ def build_parser() -> argparse.ArgumentParser:
     reject.add_argument("--job-id", required=True, type=int)
     reject.add_argument("--interviewed", action="store_true", help="Require interviewing and use interviewed_rejected")
     reject.add_argument("--execute", action="store_true")
+
+    reconcile = job_commands.add_parser(
+        "reconcile-rejections",
+        help="Atomically reconcile email-confirmed rejection outcomes",
+    )
+    reconcile.add_argument("--applied-job-id", action="append", type=int, default=[], dest="applied_job_ids")
+    reconcile.add_argument(
+        "--interviewed-job-id",
+        action="append",
+        type=int,
+        default=[],
+        dest="interviewed_job_ids",
+    )
+    reconcile.add_argument(
+        "--verified-email-evidence",
+        action="store_true",
+        help="Attest that every listed job has a matching employer or ATS rejection email",
+    )
+    reconcile.add_argument("--execute", action="store_true")
     job_commands.add_parser("report", help="Show the full application/interview funnel")
 
     documents = commands.add_parser("documents", help="Build and validate TeX/PDF application materials")
@@ -274,6 +294,14 @@ def run(args: argparse.Namespace) -> tuple[dict[str, Any], int]:
             return interview_job(root, args.job_id, args.execute), 0
         if args.jobs_command == "reject":
             return reject_job(root, args.job_id, interviewed=args.interviewed, execute=args.execute), 0
+        if args.jobs_command == "reconcile-rejections":
+            return reconcile_rejections(
+                root,
+                applied_job_ids=args.applied_job_ids,
+                interviewed_job_ids=args.interviewed_job_ids,
+                verified_email_evidence=args.verified_email_evidence,
+                execute=args.execute,
+            ), 0
         return status_report(root), 0
     if args.command == "documents":
         if args.documents_command == "build":

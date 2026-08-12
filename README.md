@@ -24,6 +24,7 @@ The agent may extract, deduplicate, score, draft, compile, validate, fill suppor
 - One ATS-friendly base resume and one cover-letter template in TeX and PDF
 - Candidate onboarding from common documents, images, scanned PDFs, or profile-only answers
 - SQLite application and interview funnel tracking
+- Conservative Gmail rejection reconciliation for active applications
 - Guarded, dry-run-first status transitions
 - Deterministic PDF compilation, searchable-text checks, and visual QA instructions
 - Private-by-default workspace and a public-file privacy scanner
@@ -131,6 +132,12 @@ job-agent jobs transition --from-status discovered --to-status ready --job-id 1 
 job-agent jobs interview --job-id 1 --execute
 job-agent jobs reject --job-id 1 --interviewed --execute
 
+# After verifying exact employer/ATS rejection emails, preview an atomic reconciliation
+job-agent jobs reconcile-rejections --applied-job-id 1 --interviewed-job-id 2
+# Execute only with the evidence attestation
+job-agent jobs reconcile-rejections --applied-job-id 1 --interviewed-job-id 2 \
+  --verified-email-evidence --execute
+
 # Show the full application/interview funnel
 job-agent jobs report
 ```
@@ -159,6 +166,12 @@ The job-search workflow first inspects relevant saved searches and reports their
 The user signs into Hiring Cafe in their own browser. The workflow never reads cookies, passwords, session storage, or browser profiles.
 
 Hiring Cafe is a third-party site whose UI and terms may change. Users are responsible for following its terms and using reasonable search volumes.
+
+## Email status reconciliation
+
+The optional `update application statuses` workflow searches connected Gmail one active job at a time. It reads shortlisted messages before classification and accepts only an employer, recruiter, or recognizable ATS rejection that identifies the same role or requisition. Receipts, alerts, silence, expired links, and ambiguous same-company messages never count as proof.
+
+Only confirmed rows enter the dry run. Execution uses separate guarded source predicates in one transaction, requires `--verified-email-evidence`, and never mutates mailbox state or exposes message IDs in its report. Gmail access depends on an installed and connected Gmail integration.
 
 ## Privacy model
 
@@ -189,6 +202,7 @@ Before uploading any PDF, render it to images and inspect every page for clippin
 - This is a workflow toolkit, not legal, immigration, compensation, or career advice.
 - It does not guarantee interviews or employment.
 - Browser-driven sites can change and require workflow maintenance.
+- Gmail reconciliation is optional and requires a connected Gmail integration; other mailbox providers are not implemented in v1.
 - The agent cannot validate a claim that the candidate has not confirmed.
 - Final application submission and CAPTCHA completion remain human actions.
 
