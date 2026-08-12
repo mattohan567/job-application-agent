@@ -55,6 +55,7 @@ python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install -e '.[dev]'
 job-agent doctor
+job-agent init
 ```
 
 Open the repository in Codex and say:
@@ -94,6 +95,30 @@ sudo apt-get install texlive-latex-base texlive-latex-extra poppler-utils tesser
 ```
 
 OCR and legacy-office support are optional. `job-agent doctor` reports exactly which paths are available.
+
+## Codex capabilities and plugins
+
+The local CLI does not require an OpenAI API key or a Codex plugin. It handles workspace setup, extraction, SQLite tracking, document builds, validation, archiving, pasted postings, and supported public ATS URLs with the Python and system dependencies above.
+
+Plugins extend the workflows that need an authenticated website or mailbox. Availability and names can vary by Codex installation.
+
+| Workflow | Codex capability | When it is needed | Fallback |
+|---|---|---|---|
+| Hiring Cafe live discovery | Browser or Chrome control | To inspect saved searches and collect results from a signed-in session | Paste a posting or add a public ATS URL |
+| Assisted application forms | Browser or Chrome control | To open and help fill ATS forms | Use the manual handoff and keep tracking locally |
+| Email status reconciliation | Connected Gmail plugin | To search and read rejection evidence | Use `jobs reject` or `jobs interview` manually |
+| Local CLI and document workflow | None | No Codex plugin is required | Not applicable |
+
+The Gmail workflow is optional and read-only: it does not send, label, archive, or delete messages. GitHub and security-scanning plugins are also optional and are not needed for the local release. OpenAI describes plugins as installable bundles that can include skills and connectors; see [OpenAI's Skills & Plugins documentation](https://learn.chatgpt.com/docs/skills-and-plugins).
+
+Before running a live workflow:
+
+1. Run `job-agent doctor` to check local Python and system dependencies.
+2. For Hiring Cafe or assisted applications, confirm Browser or Chrome control is available and sign in yourself.
+3. For email reconciliation, install and connect Gmail only if you want that optional workflow.
+4. Run `job-agent init`, then keep all real inputs and generated materials under the ignored `workspace/` directory.
+
+`job-agent doctor` cannot inspect Codex plugin installation, browser sign-in state, or Gmail authorization. Confirm those capabilities in Codex before asking the agent to use them.
 
 ## User configuration
 
