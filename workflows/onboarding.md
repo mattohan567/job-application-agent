@@ -57,7 +57,14 @@ Use the shipped templates as layout authorities:
 - `templates/resume/base_resume.tex`
 - `templates/cover_letter/cover_letter_template.tex`
 
-Create the private base files under `workspace/materials/`. Use one canonical resume labeled `Base`. The cover-letter template should contain a verified reusable claim bank but must still be customized for each company and role.
+A usable workspace must contain at least one resume example and one reusable cover-letter template as LaTeX source files:
+
+- `workspace/materials/base_resume.tex`
+- `workspace/materials/cover_letter_template.tex`
+
+`job-agent init` seeds both from the fictional shipped examples when missing and preserves existing files. Treat PDFs as compiled review/upload artifacts, not editable source replacements.
+
+Use one canonical resume labeled `Base`; multiple starting variants are not required. The cover-letter template should contain a verified reusable claim bank but must still be customized for each company and role. Replace every fictional example value with confirmed candidate evidence before activating either document.
 
 Escape LaTeX special characters. Do not insert unsupported claims merely to fill space.
 

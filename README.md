@@ -68,6 +68,17 @@ You can also start without a resume:
 
 > Set me up from my career profile. I do not have a current resume.
 
+### Minimum LaTeX document set
+
+Every usable workspace needs at least these two editable source files:
+
+- One example or base resume in LaTeX at `workspace/materials/base_resume.tex`
+- One reusable cover-letter template in LaTeX at `workspace/materials/cover_letter_template.tex`
+
+One of each is enough. Multiple resume variants or cover-letter templates are not required. The `.tex` files are the editable sources; their compiled PDFs are outputs for review and upload, not replacements for the LaTeX originals.
+
+The repository ships fictional, privacy-safe starting points at `templates/resume/base_resume.tex` and `templates/cover_letter/cover_letter_template.tex`, along with compiled example PDFs. `job-agent init` copies both LaTeX examples and PDFs into the ignored private workspace when they are missing and preserves any existing files. During onboarding, the agent replaces the fictional content with confirmed candidate evidence, compiles both sources, and requires validation before they can be used for an application.
+
 ## How to prompt the agent
 
 Open this repository in Codex and ask in plain language. `AGENTS.md` maps the phrases below to the correct workflow, so users do not need to memorize CLI commands. A useful prompt names the desired outcome, scope or inputs, and the point where the agent should stop for review. This follows [OpenAI's prompting guidance](https://developers.openai.com/api/docs/guides/latest-model#prompting-best-practices) to provide context, constraints, approval boundaries, and success criteria without prescribing every implementation step.
