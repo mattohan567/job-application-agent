@@ -1,0 +1,123 @@
+\documentclass[letterpaper,10pt]{article}
+\usepackage[margin=0.35in]{geometry}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{fancyhdr}
+\usepackage[english]{babel}
+\usepackage{tabularx}
+\input{glyphtounicode}
+
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+\urlstyle{same}
+\raggedbottom
+\raggedright
+\setlength{\tabcolsep}{0in}
+\titleformat{\section}{\vspace{-3pt}\scshape\raggedright\large}{}{0em}{}[\titlerule\vspace{-5pt}]
+\pdfgentounicode=1
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+
+\newcommand{\resumeItem}[1]{\item\small{{#1\vspace{-2pt}}}}
+\newcommand{\resumeSubheading}[4]{
+  \vspace{-2pt}\item
+    \begin{tabularx}{0.97\textwidth}[t]{@{}Y r@{}}
+      \textbf{#1} & \textbf{\small #2} \\
+      \textit{\small #3} & \textit{\small #4} \\
+    \end{tabularx}\vspace{-5pt}
+}
+\newcommand{\resumeProjectHeading}[2]{
+  \item
+    \begin{tabularx}{0.97\textwidth}{@{}Y r@{}}
+      \small #1 & \small #2 \\
+    \end{tabularx}\vspace{-5pt}
+}
+\newcommand{\resumeSubHeadingListStart}{\begin{itemize}[leftmargin=0in,label={}]}
+\newcommand{\resumeSubHeadingListEnd}{\end{itemize}}
+\newcommand{\resumeItemListStart}{\begin{itemize}[itemsep=2pt,parsep=0pt,topsep=1pt,partopsep=0pt]}
+\newcommand{\resumeItemListEnd}{\end{itemize}\vspace{-5pt}}
+\newcommand{\contactLink}[2]{\href{#1}{\underline{\strut #2}}}
+
+\begin{document}
+
+\begin{center}
+  \textbf{\huge\scshape Sample Candidate} \\ \vspace{1pt}
+  \small
+  \contactLink{mailto:sample.candidate@example.com}{sample.candidate@example.com} $\cdot$
+  \contactLink{https://www.example.com/profile}{example.com/profile} $\cdot$
+  \contactLink{tel:+15550102040}{+1 (555) 010-2040}
+\end{center}
+
+\begin{center}
+  \small{Operations and program professional who improves service quality through clear processes, analysis, and cross-functional execution.}
+\end{center}
+
+\vspace{-14pt}
+\section{Experience}
+\resumeSubHeadingListStart
+
+\resumeSubheading
+{Program Analyst}{Portland, OR}
+{Northstar Community Services}{January 2023 - Present}
+\resumeItemListStart
+\resumeItem{Redesigned the monthly reporting process for six service teams, reducing preparation time by 35\% and improving on-time completion.}
+\resumeItem{Built a shared intake dashboard that helped managers prioritize 1,200 annual requests and resolve overdue work faster.}
+\resumeItem{Facilitated weekly planning with operations, finance, and customer-support partners to clarify owners, risks, and next steps.}
+\resumeItemListEnd
+
+\resumeSubheading
+{Operations Coordinator}{Portland, OR}
+{Example Regional Network}{June 2020 - December 2022}
+\resumeItemListStart
+\resumeItem{Documented 18 recurring workflows and trained 25 colleagues on consistent service and escalation procedures.}
+\resumeItem{Analyzed customer feedback and scheduling data, contributing to a 12\% improvement in appointment completion.}
+\resumeItem{Coordinated vendor, event, and budget logistics for programs serving more than 500 participants each quarter.}
+\resumeItemListEnd
+
+\resumeSubHeadingListEnd
+
+\section{Selected Project}
+\resumeSubHeadingListStart
+\resumeProjectHeading
+{\textbf{Community Resource Directory} $|$ \emph{Research, data cleanup, stakeholder interviews}}{2024}
+\resumeItemListStart
+\resumeItem{Consolidated 300 service records into a searchable directory and established a quarterly owner-based review process.}
+\resumeItemListEnd
+\resumeProjectHeading
+{\textbf{Service Access Survey} $|$ \emph{Survey design, analysis, presentation}}{2022}
+\resumeItemListStart
+\resumeItem{Analyzed 420 responses, summarized recurring access barriers, and presented recommendations that informed the next service cycle.}
+\resumeItemListEnd
+\resumeSubHeadingListEnd
+
+% Optional: replace or remove this section when community work is not relevant.
+\section{Community Experience}
+\resumeSubHeadingListStart
+\resumeSubheading
+{Volunteer Project Coordinator}{Portland, OR}
+{Sample Neighborhood Coalition}{March 2019 - May 2021}
+\resumeItemListStart
+\resumeItem{Onboarded 30 volunteers and coordinated staffing, supplies, and communications for 12 community events.}
+\resumeItem{Created reusable event checklists that reduced missing-supply reports by 40\% across the final six events.}
+\resumeItemListEnd
+\resumeSubHeadingListEnd
+
+\section{Education}
+\resumeSubHeadingListStart
+\resumeSubheading
+{Example State University}{Example City, OR}
+{Bachelor of Arts in Public Administration}{May 2020}
+\resumeSubHeadingListEnd
+
+\section{Skills}
+\resumeSubHeadingListStart
+\small{\item{
+\textbf{Operations}: Process improvement, program coordination, documentation, vendor management, training \\
+\textbf{Analysis}: Reporting, dashboard design, survey analysis, data quality, spreadsheet modeling \\
+\textbf{Tools}: Microsoft Excel, Google Workspace, Salesforce, Tableau, Asana
+}}
+\resumeSubHeadingListEnd
+
+\end{document}

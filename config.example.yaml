@@ -1,0 +1,29 @@
+project:
+  workspace: workspace
+
+search:
+  source: hiring_cafe
+  roles: []
+  experience_levels: []
+  locations: []
+  remote_preference: either
+  date_posted_days: 7
+  max_results_per_search: 50
+
+matching:
+  minimum_grade: B-
+  auto_skip_below_threshold: true
+
+documents:
+  base_resume_label: Base
+  resume_pages: 1
+  cover_letter_pages: 1
+  base_resume_tex: workspace/materials/base_resume.tex
+  base_resume_pdf: workspace/materials/base_resume.pdf
+  cover_letter_tex: workspace/materials/cover_letter_template.tex
+  cover_letter_pdf: workspace/materials/cover_letter_template.pdf
+
+application:
+  require_submit_confirmation: true
+  captcha_handling: human_only
+  voluntary_demographics: leave_blank

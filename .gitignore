@@ -1,0 +1,28 @@
+.DS_Store
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+htmlcov/
+build/
+dist/
+*.egg-info/
+
+# User-owned configuration and all private/generated job-search state.
+config.local.yaml
+workspace/*
+!workspace/README.md
+
+# LaTeX build intermediates. Shipped template PDFs remain tracked.
+*.aux
+*.log
+*.out
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+
+# Local review and editor files.
+.claude/settings.local.json
+.vscode/
+.idea/
