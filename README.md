@@ -68,6 +68,19 @@ You can also start without a resume:
 
 > Set me up from my career profile. I do not have a current resume.
 
+## First-time setup checklist
+
+Complete these steps once before running the full pipeline:
+
+1. Install Python, LaTeX, and the other platform tools needed for your input formats. Run `job-agent doctor` and resolve every required dependency it reports.
+2. Run `job-agent init`. This creates the gitignored private workspace, local configuration, empty SQLite database, candidate-profile drafts, and starter document files without overwriting existing material.
+3. Provide an older resume, profile export, career documents, or a conversational career profile. Review every `VERIFY` item and confirm the extracted evidence before the agent activates any candidate material.
+4. Keep at least one confirmed resume and one reusable cover-letter template as editable LaTeX sources. The shipped fictional examples provide the initial layout; the detailed minimum is listed below.
+5. Configure target roles, experience levels, locations, remote preference, posting recency, result limit, match threshold, and document page targets in `config.local.yaml`.
+6. Prepare Hiring Cafe for live discovery. Enable Browser or Chrome control in Codex, sign into Hiring Cafe yourself, and optionally create one or more saved searches covering the roles, experience levels, locations or remote preference, and date window you want to reuse. Saved searches remain in the Hiring Cafe account and are never copied into the repository. If none are available, the agent constructs equivalent temporary searches from `config.local.yaml`. It never creates or changes a saved search without explicit permission.
+7. Connect optional capabilities only for the workflows you want: Gmail for read-only rejection reconciliation, and Browser or Chrome control for assisted ATS forms. The local CLI and document workflow need no Codex plugin or OpenAI API key.
+8. Compile, validate, render, and visually inspect the private resume and cover-letter template. Run the test suite and `job-agent privacy-scan` before publishing or sharing changes.
+
 ### Minimum LaTeX document set
 
 Every usable workspace needs at least these two editable source files:
@@ -146,14 +159,7 @@ Plugins extend the workflows that need an authenticated website or mailbox. Avai
 | Email status reconciliation | Connected Gmail plugin | To search and read rejection evidence | Use `jobs reject` or `jobs interview` manually |
 | Local CLI and document workflow | None | No Codex plugin is required | Not applicable |
 
-The Gmail workflow is optional and read-only: it does not send, label, archive, or delete messages. GitHub and security-scanning plugins are also optional and are not needed for the local release. OpenAI describes plugins as installable bundles that can include skills and connectors; see [OpenAI's Skills & Plugins documentation](https://learn.chatgpt.com/docs/skills-and-plugins).
-
-Before running a live workflow:
-
-1. Run `job-agent doctor` to check local Python and system dependencies.
-2. For Hiring Cafe or assisted applications, confirm Browser or Chrome control is available and sign in yourself.
-3. For email reconciliation, install and connect Gmail only if you want that optional workflow.
-4. Run `job-agent init`, then keep all real inputs and generated materials under the ignored `workspace/` directory.
+The Gmail workflow is optional and read-only: it does not send, label, archive, or delete messages. GitHub and security-scanning plugins are also optional and are not needed for the local release. OpenAI describes plugins as installable bundles that can include skills and connectors; see [OpenAI's Skills & Plugins documentation](https://learn.chatgpt.com/docs/skills-and-plugins). Follow the first-time checklist above before running a live workflow.
 
 `job-agent doctor` cannot inspect Codex plugin installation, browser sign-in state, or Gmail authorization. Confirm those capabilities in Codex before asking the agent to use them.
 
@@ -223,7 +229,14 @@ applied -> rejected
 
 ## Hiring Cafe discovery
 
-The job-search workflow first inspects relevant saved searches and reports their visible filters. If no suitable saved search exists, it creates a temporary search from the configured roles, experience levels, locations/remote preference, and date-posted window. It does not save or modify searches without permission.
+Saved searches are recommended for repeatable discovery but are not required. A useful saved-search set covers:
+
+- Each target role or closely related role family
+- Desired experience levels
+- Allowed locations and remote preference
+- The intended date-posted window
+
+The job-search workflow first inspects relevant saved searches and reports their visible filters. If no suitable saved search exists, it creates a temporary search from the configured roles, experience levels, locations/remote preference, and date-posted window. It does not save or modify searches without permission, and it does not store account-specific saved-search data in Git.
 
 The user signs into Hiring Cafe in their own browser. The workflow never reads cookies, passwords, session storage, or browser profiles.
 
