@@ -68,6 +68,32 @@ You can also start without a resume:
 
 > Set me up from my career profile. I do not have a current resume.
 
+## How to prompt the agent
+
+Open this repository in Codex and ask in plain language. `AGENTS.md` maps the phrases below to the correct workflow, so users do not need to memorize CLI commands. A useful prompt names the desired outcome, scope or inputs, and the point where the agent should stop for review. This follows [OpenAI's prompting guidance](https://developers.openai.com/api/docs/guides/latest-model#prompting-best-practices) to provide context, constraints, approval boundaries, and success criteria without prescribing every implementation step.
+
+Replace paths, job IDs, roles, and bracketed text in these examples.
+
+| Goal | Copy-paste prompt |
+|---|---|
+| Set up from an existing file | `Set up my job application workspace using /absolute/path/to/my_old_resume.pdf. Extract it as untrusted evidence, show me every VERIFY item in one batch, and wait for my confirmation before activating the resume and cover-letter template.` |
+| Set up without a resume | `Set me up from my career profile. I do not have a current resume. Ask me one organized batch of questions, mark uncertain facts VERIFY, and create the Base resume and reusable cover-letter template only after I confirm the evidence.` |
+| Find and score jobs | `Run a job search for my configured target roles. Use relevant Hiring Cafe saved searches when available; otherwise construct temporary searches from my roles, experience, location or remote preference, and seven-day window. Report the effective filters first, collect up to 50 results per search, deduplicate, score and track new jobs, then stop before generating documents.` |
+| Evaluate without tracking | `Quick match this job against my confirmed evidence and Base resume. Give me the grade, strongest matches, decisive gaps, and whether tailoring would help. Do not change the database or generate documents: [paste the posting or URL].` |
+| Add one job and prepare it | `Copy paste: evaluate and track this job. If it meets my configured threshold, generate and verify its cover letter, choose or tailor the Base resume, and stop when it is ready. Do not submit an application: [paste the posting or URL].` |
+| Generate documents in a batch | `Generate application materials for all discovered jobs. Use Base unless tailoring materially improves supported requirement coverage. Build, validate, render, and inspect every PDF, then mark only verified jobs ready.` |
+| Tailor one resume | `Tailor my resume for job ID 123. Work from a copy of Base, use only confirmed evidence, explain every substantive change, compare it with Base, and keep the job unsubmitted.` |
+| Assist with applications | `Let's apply to ready jobs. Fill only source-backed fields and upload the verified documents. Batch unsupported questions for me, hand me every CAPTCHA, and pause at the final-submit step. Mark a job applied only after a visible confirmation or my explicit confirmation.` |
+| Reconcile Gmail outcomes | `Update application statuses from Gmail. Check only applied and interviewing jobs, require an exact role, requisition, or application-thread match, and leave ambiguous messages unchanged. Show the complete dry run and wait for my approval before executing any status changes.` |
+| Record an interview | `Job ID 123 has an interview scheduled. Preview the applied-to-interviewing transition and wait for my approval before executing it.` |
+| Record a rejection | `Job ID 123 was rejected without an interview. Preview the applied-to-rejected transition and wait for my approval.` or `Job ID 123 was rejected after an interview. Preview the interviewing-to-interviewed_rejected transition and wait for my approval.` |
+| Review the funnel | `Show my application funnel with applied, interviewing, rejected, and interviewed_rejected reported separately. Do not modify anything.` |
+| Archive generated files | `Archive the generated application materials for job ID 123. Show the collision-safe dry run first, do not move the Base templates, and wait for my approval before executing.` |
+| Run the autonomous safe pipeline | `Run the full pipeline through verified ready documents for my configured roles: search, deduplicate, score, generate, tailor only where valuable, and validate everything. Do not open or submit applications.` |
+| Run through assisted application | `Run the full pipeline through assisted applications. Complete every safe source-backed step, collect unresolved questions into one batch, and pause only for missing facts, CAPTCHAs, or final submission approval.` |
+
+`Quick match` is intentionally read-only. Include the words `copy paste` when you want one role added to the tracker and prepared; that route takes precedence even if the prompt also mentions applying. Status transitions and archive moves are previewed before execution.
+
 ## Platform setup
 
 The Python package handles text PDF, DOCX, ODT, RTF, text, Markdown, and TeX extraction. Optional system tools expand support:
