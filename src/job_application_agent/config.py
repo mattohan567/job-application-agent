@@ -6,6 +6,14 @@ from typing import Any
 
 import yaml
 
+from .policy import normalize_excluded_ats
+
+
+DEFAULT_APPLICATION_POLICY = {
+    "form_strategy": "short_only",
+    "excluded_ats": [],
+}
+
 
 def resolve_root(value: str | Path | None = None) -> Path:
     root = Path(value or Path.cwd()).expanduser().resolve()
@@ -28,6 +36,16 @@ def load_config(root: Path) -> dict[str, Any]:
     data = yaml.safe_load(path.read_text(encoding="utf-8")) or {}
     if not isinstance(data, dict):
         raise ValueError(f"configuration must be a mapping: {path}")
+    configured_application = data.get("application", {})
+    if not isinstance(configured_application, dict):
+        raise ValueError(f"application configuration must be a mapping: {path}")
+    application = {**DEFAULT_APPLICATION_POLICY, **configured_application}
+    strategy = str(application["form_strategy"]).strip().lower()
+    if strategy not in {"short_only", "any"}:
+        raise ValueError("application.form_strategy must be 'short_only' or 'any'")
+    application["form_strategy"] = strategy
+    application["excluded_ats"] = list(normalize_excluded_ats(application["excluded_ats"]))
+    data["application"] = application
     return data
 
 

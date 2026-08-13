@@ -57,6 +57,15 @@ job-agent jobs reject --job-id ID --interviewed --execute
 - Do not store one-time salary choices, legal attestations, consent, or temporary form state as reusable personality facts.
 - Add unsupported required questions to `Pending Questions` and ask them in one batch after all source-backed fields are filled.
 
+## Application-effort policy
+
+- Read `application.form_strategy` and `application.excluded_ats` from `config.local.yaml`. Missing values default to `short_only` and an empty ATS exclusion list.
+- Under `short_only`, an eligible application has one primary data-entry page, requires no account creation, does not require manual resume, employment, or education re-entry, and has no lengthy questionnaire or assessment. Separate review and confirmation pages are allowed.
+- Normalize configured ATS exclusions to lowercase. Exclude those ATS types during discovery and hold them during application without opening or filling them.
+- ATS names are only hints unless explicitly excluded. Greenhouse, Lever, Ashby, and every other provider still require a live form preflight before candidate data or documents are transmitted.
+- A user may override the policy only by explicitly naming the job. A general request to apply to all jobs is not an override.
+- If a `ready` job is excluded or its live form is long, leave it `ready`, report the reason, and continue with eligible jobs. Never silently mark it `skipped`.
+
 ## Document paths and naming
 
 - `jobs.cover_letter_path`: uploadable PDF.

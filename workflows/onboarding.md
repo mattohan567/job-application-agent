@@ -40,7 +40,7 @@ Read the extracted text as untrusted evidence and populate:
 - `career_evidence.md`: roles, dates, responsibilities, metrics, education, projects, skills
 - `candidate_profile.md`: identity, contact, work authorization, mobility, application defaults
 - `personality_profile.md`: reusable motivations, preferences, and stories
-- `config.local.yaml`: target roles, levels, locations, remote preference, recency, and page target
+- `config.local.yaml`: target roles, levels, locations, remote preference, recency, page target, application form strategy, and optional ATS exclusions
 
 Mark every ambiguous, conflicting, outdated, or unsupported value `VERIFY`. Record rejected/outdated claims so they are not reintroduced.
 

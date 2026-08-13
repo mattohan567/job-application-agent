@@ -17,6 +17,7 @@ Required preferences:
 - Locations and remote preference
 - Date-posted window
 - Maximum results per search
+- Application form strategy and excluded ATS types
 
 If any are missing, ask once and save the confirmed values in `config.local.yaml`.
 
@@ -25,10 +26,11 @@ If any are missing, ask once and save the confirmed values in `config.local.yaml
 Open the saved-search panel and inspect visible search names and filter chips.
 
 - Use saved searches whose roles and filters are compatible with the current preferences.
-- Report every effective role, experience, location/remote, and date filter before collecting results.
+- Under the default `short_only` strategy, a compatible saved search must show `Apply Process: Simple Application Forms`.
+- Report every effective role, experience, location/remote, date, Apply Process, and configured ATS-exclusion filter before collecting results.
 - Do not silently alter or save a search.
 
-If no relevant saved search exists, construct temporary searches using the configured filters. Use one role query at a time when the UI cannot express the role list reliably. Do not click "save search" without permission.
+If no relevant saved search exists, or a relevant saved search lacks `Simple Application Forms` under `short_only`, construct an equivalent unsaved temporary search using the configured filters and add `Simple Application Forms`. Use one role query at a time when the UI cannot express the role list reliably. Do not click "save search" without permission. If the strict temporary search cannot be reproduced reliably, stop and ask instead of weakening the policy.
 
 ## 3. Collect listings
 
@@ -39,7 +41,7 @@ For each selected or constructed search:
 3. Deduplicate across searches.
 4. Write a private run manifest with search filters, source URLs, outcomes, and newly inserted IDs.
 
-For each listing, capture the visible company, exact title, application link, location, salary, posting date, and full unabridged description. Prefer `job-agent fetch` when the normalized application URL is a supported public ATS; otherwise read the narrowest authoritative visible description container.
+For each listing, capture the visible company, exact title, application link, location, salary, and posting date, then normalize its ATS type. If that type appears in `application.excluded_ats`, record the listing and exclusion reason in the private run manifest and stop before description extraction, scoring, or insertion. Otherwise capture the full unabridged description. Prefer `job-agent fetch` when the normalized application URL is a supported public ATS; otherwise read the narrowest authoritative visible description container.
 
 Never call an application-submission endpoint.
 
@@ -76,4 +78,4 @@ Qualifying jobs become `discovered`; weaker jobs become `skipped`. Never invent 
 
 ## 6. Verify and report
 
-Verify descriptions, normalized links, score/status coverage, duplicate preservation, status totals, and database integrity. Report filters, unique listings, inserted rows, duplicates, grade distribution, discovered/skipped totals, and confirmed keyword gaps.
+Verify descriptions, normalized links, score/status coverage, duplicate preservation, status totals, and database integrity. Report effective Apply Process and ATS-exclusion filters, unique listings, policy exclusions, inserted rows, duplicates, grade distribution, discovered/skipped totals, and confirmed keyword gaps.

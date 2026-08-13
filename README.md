@@ -33,6 +33,7 @@ The second chart groups my historical submissions by the role-oriented resume tr
 - Codex project instructions with natural-language workflow routing
 - Best-effort Claude Code compatibility through `CLAUDE.md`
 - Hiring Cafe discovery from saved searches or user-defined filters
+- Short-form application filtering with a live preflight before data entry
 - Public Greenhouse, Lever, and Ashby posting ingestion
 - Profession-neutral matching and a configurable B- default threshold
 - One ATS-friendly base resume and one cover-letter template in TeX and PDF
@@ -90,8 +91,8 @@ Complete these steps once before running the full pipeline:
 2. Run `job-agent init`. This creates the gitignored private workspace, local configuration, empty SQLite database, candidate-profile drafts, and starter document files without overwriting existing material.
 3. Provide an older resume, profile export, career documents, or a conversational career profile. Review every `VERIFY` item and confirm the extracted evidence before the agent activates any candidate material.
 4. Keep at least one confirmed resume and one reusable cover-letter template as editable LaTeX sources. The shipped fictional examples provide the initial layout; the detailed minimum is listed below.
-5. Configure target roles, experience levels, locations, remote preference, posting recency, result limit, match threshold, and document page targets in `config.local.yaml`.
-6. Prepare Hiring Cafe for live discovery. Enable Browser or Chrome control in Codex, sign into Hiring Cafe yourself, and optionally create one or more saved searches covering the roles, experience levels, locations or remote preference, and date window you want to reuse. Saved searches remain in the Hiring Cafe account and are never copied into the repository. If none are available, the agent constructs equivalent temporary searches from `config.local.yaml`. It never creates or changes a saved search without explicit permission.
+5. Configure target roles, experience levels, locations, remote preference, posting recency, result limit, match threshold, document page targets, form strategy, and optional ATS exclusions in `config.local.yaml`. The default is `application.form_strategy: short_only`; `application.excluded_ats` is empty and may contain normalized values such as `workday` when the user wants an ATS-specific exclusion.
+6. Prepare Hiring Cafe for live discovery. Enable Browser or Chrome control in Codex, sign into Hiring Cafe yourself, and optionally create one or more saved searches covering the roles, experience levels, locations or remote preference, date window, and **Apply Process → Simple Application Forms**. Saved searches remain in the Hiring Cafe account and are never copied into the repository. If none are available, or a saved search lacks the required Simple filter under `short_only`, the agent constructs an equivalent unsaved temporary search from `config.local.yaml`. It never creates or changes a saved search without explicit permission.
 7. Connect optional capabilities only for the workflows you want: Gmail for read-only rejection reconciliation, and Browser or Chrome control for assisted ATS forms. The local CLI and document workflow need no Codex plugin or OpenAI API key.
 8. Compile, validate, render, and visually inspect the private resume and cover-letter template. Run the test suite and `job-agent privacy-scan` before publishing or sharing changes.
 
@@ -116,12 +117,12 @@ Replace paths, job IDs, roles, and bracketed text in these examples.
 |---|---|
 | Set up from an existing file | `Set up my job application workspace using /absolute/path/to/my_old_resume.pdf. Extract it as untrusted evidence, show me every VERIFY item in one batch, and wait for my confirmation before activating the resume and cover-letter template.` |
 | Set up without a resume | `Set me up from my career profile. I do not have a current resume. Ask me one organized batch of questions, mark uncertain facts VERIFY, and create the Base resume and reusable cover-letter template only after I confirm the evidence.` |
-| Find and score jobs | `Run a job search for my configured target roles. Use relevant Hiring Cafe saved searches when available; otherwise construct temporary searches from my roles, experience, location or remote preference, and seven-day window. Report the effective filters first, collect up to 50 results per search, deduplicate, score and track new jobs, then stop before generating documents.` |
+| Find and score jobs | `Run a job search for my configured target roles. Use only Hiring Cafe searches with Apply Process set to Simple Application Forms; if a relevant saved search lacks it, construct an equivalent unsaved temporary search. Report all effective filters and configured ATS exclusions first, collect up to 50 results per search, deduplicate, score and track new jobs, then stop before generating documents.` |
 | Evaluate without tracking | `Quick match this job against my confirmed evidence and Base resume. Give me the grade, strongest matches, decisive gaps, and whether tailoring would help. Do not change the database or generate documents: [paste the posting or URL].` |
 | Add one job and prepare it | `Copy paste: evaluate and track this job. If it meets my configured threshold, generate and verify its cover letter, choose or tailor the Base resume, and stop when it is ready. Do not submit an application: [paste the posting or URL].` |
 | Generate documents in a batch | `Generate application materials for all discovered jobs. Use Base unless tailoring materially improves supported requirement coverage. Build, validate, render, and inspect every PDF, then mark only verified jobs ready.` |
 | Tailor one resume | `Tailor my resume for job ID 123. Work from a copy of Base, use only confirmed evidence, explain every substantive change, compare it with Base, and keep the job unsubmitted.` |
-| Assist with applications | `Let's apply to ready jobs. Fill only source-backed fields and upload the verified documents. Batch unsupported questions for me, hand me every CAPTCHA, and pause at the final-submit step. Mark a job applied only after a visible confirmation or my explicit confirmation.` |
+| Assist with applications | `Let's apply to ready jobs. Preflight each live form before entering data or uploading documents. Fill only short forms with source-backed fields, leave long forms ready and report why they were held, batch unsupported questions for me, hand me every CAPTCHA, and pause at the final-submit step. Mark a job applied only after a visible confirmation or my explicit confirmation.` |
 | Reconcile Gmail outcomes | `Update application statuses from Gmail. Check only applied and interviewing jobs, require an exact role, requisition, or application-thread match, and leave ambiguous messages unchanged. Show the complete dry run and wait for my approval before executing any status changes.` |
 | Record an interview | `Job ID 123 has an interview scheduled. Preview the applied-to-interviewing transition and wait for my approval before executing it.` |
 | Record a rejection | `Job ID 123 was rejected without an interview. Preview the applied-to-rejected transition and wait for my approval.` or `Job ID 123 was rejected after an interview. Preview the interviewing-to-interviewed_rejected transition and wait for my approval.` |
@@ -185,6 +186,8 @@ The Gmail workflow is optional and read-only: it does not send, label, archive, 
 - Locations and remote preference
 - Job-posting recency, default seven days
 - Per-search result cap, default 50
+- Application form strategy, default `short_only`
+- Optional normalized ATS exclusions, default none
 - Minimum match grade, default B-
 - Resume page target, default one
 
@@ -249,8 +252,13 @@ Saved searches are recommended for repeatable discovery but are not required. A 
 - Desired experience levels
 - Allowed locations and remote preference
 - The intended date-posted window
+- **Apply Process → Simple Application Forms** when `application.form_strategy` is `short_only`
 
-The job-search workflow first inspects relevant saved searches and reports their visible filters. If no suitable saved search exists, it creates a temporary search from the configured roles, experience levels, locations/remote preference, and date-posted window. It does not save or modify searches without permission, and it does not store account-specific saved-search data in Git.
+The job-search workflow first inspects relevant saved searches and reports their visible filters, including Apply Process. If no suitable saved search exists, or a relevant search lacks `Simple Application Forms` under `short_only`, it creates an equivalent unsaved temporary search from the configured roles, experience levels, locations/remote preference, date-posted window, and form strategy. It does not save or modify searches without permission, and it does not store account-specific saved-search data in Git.
+
+The optional `application.excluded_ats` list is applied after the application URL is normalized and before a listing is inserted. The public default is empty because ATS providers are not reliable proxies for application effort. Users who do not want a particular provider can add its normalized label, for example `workday`. Greenhouse, Lever, Ashby, and all other non-excluded providers still receive a live form preflight before any candidate data or document is transmitted.
+
+Under `short_only`, a form is eligible when it has one primary data-entry page, no account-creation requirement, no mandatory resume, employment, or education re-entry, and no lengthy questionnaire or assessment. Separate review and confirmation pages are allowed. Long or unclassifiable forms remain `ready` and unfilled unless the user explicitly overrides the policy for that named job.
 
 The user signs into Hiring Cafe in their own browser. The workflow never reads cookies, passwords, session storage, or browser profiles.
 
@@ -291,6 +299,7 @@ Before uploading any PDF, render it to images and inspect every page for clippin
 - This is a workflow toolkit, not legal, immigration, compensation, or career advice.
 - It does not guarantee interviews or employment.
 - Browser-driven sites can change and require workflow maintenance.
+- Hiring Cafe's Simple classification and ATS identity are useful filters, not guarantees; the live application form must still be inspected.
 - Gmail reconciliation is optional and requires a connected Gmail integration; other mailbox providers are not implemented in v1.
 - The agent cannot validate a claim that the candidate has not confirmed.
 - Final application submission and CAPTCHA completion remain human actions.

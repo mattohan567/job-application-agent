@@ -24,6 +24,8 @@ documents:
   cover_letter_pdf: workspace/materials/cover_letter_template.pdf
 
 application:
+  form_strategy: short_only
+  excluded_ats: []
   require_submit_confirmation: true
   captcha_handling: human_only
   voluntary_demographics: leave_blank
