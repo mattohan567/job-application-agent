@@ -14,6 +14,20 @@ The operating principle is simple:
 
 The agent may extract, deduplicate, score, draft, compile, validate, fill supported fields, and update local state. It may not invent facts, answer protected demographic questions, automate CAPTCHAs, or submit without explicit authorization.
 
+## Author results: one real-world snapshot
+
+I built this workflow for my own post-graduation job search. From March 11 through August 12, 2026, it tracked 710 roles: I submitted 491 applications and intentionally skipped 219 roles after screening or review. Fourteen applications reached the interview stage. At this snapshot, two were still interviewing, 12 had ended in rejection after an interview, 100 had recorded rejections without an interview, and 377 remained applied with no later outcome recorded.
+
+These are my personal historical results, not a product benchmark or a promise of similar outcomes. I am including them to show the scale and shape of the workflow it was built to manage.
+
+![Sankey diagram of Matthew Ohanian's 710 tracked roles: 491 applied and 219 skipped, with the latest statuses showing 377 still applied, 100 rejected, two interviewing, and 12 rejected after interviews.](docs/images/author-job-application-lifecycle.png)
+
+The lifecycle view follows each tracked role from its initial decision to its latest recorded status. A role is counted as `skipped` when it was screened below the configured threshold or intentionally passed over before submission.
+
+![Stacked bar chart of Matthew Ohanian's 491 submitted applications across AI Engineering, Data Science, ML Engineering, and broad ML or data-science resume tracks, divided by latest outcome.](docs/images/author-applications-by-resume-track.png)
+
+The second chart groups my historical submissions by the role-oriented resume track used at the time. Users of this repository do not need four starting resumes: the public workflow uses one canonical resume labeled `Base` and creates optional job-specific tailored copies only when they add value.
+
 ## What is included
 
 - Codex project instructions with natural-language workflow routing
@@ -44,7 +58,7 @@ flowchart LR
     I --> E
 ```
 
-All candidate data and generated artifacts live under `workspace/`, which is gitignored.
+Private candidate data and generated application artifacts live under `workspace/`, which is gitignored. The aggregate author results above are intentionally public.
 
 ## Quick start
 
