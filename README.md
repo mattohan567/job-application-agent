@@ -28,6 +28,10 @@ The lifecycle view follows each tracked role from its initial decision to its la
 
 The second chart groups my historical submissions by the role-oriented resume track used at the time. Users of this repository do not need four starting resumes: the public workflow uses one canonical resume labeled `Base` and creates optional job-specific tailored copies only when they add value.
 
+![Small-multiple bar charts of Matthew Ohanian's match-grade distribution across all 710 tracked roles and the August 12 application outcomes.](docs/images/author-match-score-distribution.png)
+
+The third chart compares match grades overall and across each recorded outcome using the same August 12 snapshot. `Interviewed` combines the two roles still interviewing and the 12 rejected after an interview, so it intentionally overlaps those two panels.
+
 ## What is included
 
 - Codex project instructions with natural-language workflow routing
